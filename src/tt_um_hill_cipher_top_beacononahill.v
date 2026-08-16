@@ -7,27 +7,45 @@ module tt_um_hill_cipher_top_beacononahill #(
     parameter DW = 6, // input operand width (signed INT6)
     parameter ACC_W = $clog2(KEY_AND_INNER_DIM * 25 * 25 + 1) + 1
 ) (
-    input  wire clk,
-    input  wire rst_n,
-    input  wire ena,      // always 1 when the design is powered, so you can ignore it
+
+    input  wire [7:0] ui_in,    // Dedicated inputs
+    output wire [7:0] uo_out,   // Dedicated outputs
+    input  wire [7:0] uio_in,   // IOs: Input path
+    output wire [7:0] uio_out,  // IOs: Output path
     output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
-
-    input  wire start,
-    output wire done,
-
-    input  wire mode, // encrypt (0) or decrypt (1)
-
-    input  wire                   ld_en,  // load enable
-    input  wire                   ld_sel, // 0 = plaintext, 1 = key
-    input  wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] ld_addr,
-    input  wire signed [DW-1:0] ld_data,
-
-    input  wire [$clog2(N * B_COLS)-1:0] rd_addr,
-    output wire signed [DW-1:0] rd_data // final output
+    input  wire       ena,      // always 1 when the design is powered, so you can ignore it
+    input  wire       clk,      // clock
+    input  wire       rst_n     // reset_n - low to reset
 );
 
+    // ------- map these to our pin names -----------
     assign uio_oe = 0; // using all IOs as inputs :)
+    assign uio_out = 8'b0;
 
+    wire signed [DW-1:0] ld_data;
+    wire ld_en;  // load enable
+    wire ld_sel; // 0 = plaintext, 1 = key
+    wire start;
+    wire done;
+    wire mode; // encrypt (0) or decrypt (1)
+    wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] ld_addr;
+    wire signed [DW-1:0] ld_data;
+    wire [$clog2(N * B_COLS)-1:0] rd_addr;
+    wire signed [DW-1:0] rd_data; // final output
+
+    assign ld_data = ui_in[5:0];
+    assign ld_en = ui_in[6];
+    assign ld_sel = ui_in[7];
+    assign ld_addr = uio_in[2:0];
+    assign rd_addr = uio_in[4:3];
+    assign mode = uio_in[5];
+    assign start = uio_in[6];
+
+    assign uo_out[5:0] = rd_data;
+    assign uo_out[6] = done;
+
+    assign uo_out[7] = 0;
+    assign uio_in[7] = 0;
 
     /*
     The top module takes the key and plaintext (or ciphertext). The 
