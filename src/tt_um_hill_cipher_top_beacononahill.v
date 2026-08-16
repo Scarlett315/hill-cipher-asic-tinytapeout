@@ -9,6 +9,8 @@ module tt_um_hill_cipher_top_beacononahill #(
 ) (
     input  wire clk,
     input  wire rst_n,
+    input  wire ena,      // always 1 when the design is powered, so you can ignore it
+    output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
 
     input  wire start,
     output wire done,
@@ -23,6 +25,8 @@ module tt_um_hill_cipher_top_beacononahill #(
     input  wire [$clog2(N * B_COLS)-1:0] rd_addr,
     output wire signed [DW-1:0] rd_data // final output
 );
+
+    assign uio_oe = 0; // using all IOs as inputs :)
 
 
     /*
