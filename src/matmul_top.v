@@ -17,17 +17,9 @@ module matmul_mod26_top #(
     input wire start,
     output reg done,
 
-    output wire [
-        ((N * KEY_AND_INNER_DIM) <= 1
-            ? 1
-            : $clog2(N * KEY_AND_INNER_DIM)) - 1 : 0
-    ] A_rd_addr,
+    output wire [ ((N * KEY_AND_INNER_DIM) <= 1 ? 1 : $clog2(N * KEY_AND_INNER_DIM)) - 1 : 0] A_rd_addr,
 
-    output wire [
-        ((KEY_AND_INNER_DIM * B_COLS) <= 1
-            ? 1
-            : $clog2(KEY_AND_INNER_DIM * B_COLS)) - 1 : 0
-    ] B_rd_addr,
+    output wire [((KEY_AND_INNER_DIM * B_COLS) <= 1? 1: $clog2(KEY_AND_INNER_DIM * B_COLS)) - 1 : 0] B_rd_addr,
 
     input wire signed [DW-1:0] A_rd_data,
     input wire signed [DW-1:0] B_rd_data,

@@ -17,6 +17,13 @@ module mem #(
 
     reg signed [DW-1:0] storage_array [0:SIZE-1];
 
+    integer i;
+    initial begin
+        for (i = 0; i < SIZE; i = i + 1) begin
+            storage_array[i] = {DW{1'b0}}; // Initializes all addresses to 0 on startup
+        end
+    end
+
     always @(posedge clk) begin
         if (ld_en) begin
             storage_array[w_addr] <= w_data;

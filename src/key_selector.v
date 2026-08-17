@@ -9,10 +9,10 @@ module key_selector #(
     input wire mode,
 
     // broadcast read address 
-    output wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] key_rd_addr,
-    output wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] inverse_rd_addr,
+    output wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] key_rd_addr,
+    output wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] inverse_rd_addr,
 
-    input wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] A_rd_addr,
+    input wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] A_rd_addr,
 
     // data routing
     input wire [DW-1:0] key_rd_data,

@@ -22,13 +22,12 @@ module tt_um_hill_cipher_top_beacononahill #(
     assign uio_oe = 0; // using all IOs as inputs :)
     assign uio_out = 8'b0;
 
-    wire signed [DW-1:0] ld_data;
     wire ld_en;  // load enable
     wire ld_sel; // 0 = plaintext, 1 = key
     wire start;
     wire done;
     wire mode; // encrypt (0) or decrypt (1)
-    wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] ld_addr;
+    wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] ld_addr;
     wire signed [DW-1:0] ld_data;
     wire [$clog2(N * B_COLS)-1:0] rd_addr;
     wire signed [DW-1:0] rd_data; // final output
@@ -54,7 +53,7 @@ module tt_um_hill_cipher_top_beacononahill #(
     (this is a note to myself because I will mess up)
     */
 
-    localparam KEY_SIZE = 2 * N * KEY_AND_INNER_DIM;
+    localparam KEY_SIZE = N * KEY_AND_INNER_DIM;
     localparam TEXT_SIZE = N * B_COLS;
     localparam OUT_SIZE = N * B_COLS;
     localparam OUT_ADDR_W =
@@ -97,13 +96,14 @@ module tt_um_hill_cipher_top_beacononahill #(
     wire output_ld_enable;
 
     wire [$clog2(KEY_AND_INNER_DIM * B_COLS)-1:0] plaintext_rd_addr;
-    wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0]  key_rd_addr;
-    wire [OUT_ADDR_W-1:0] inverse_rd_addr;
+    wire [$clog2(N * KEY_AND_INNER_DIM)-1:0]  key_rd_addr;
+    wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] inverse_rd_addr;
 
     wire [$clog2(N * B_COLS)-1:0] output_ld_addr;
     
     // internal data wires
     wire signed [DW-1:0] output_ld_data;
+    wire invalid_key;
 
     assign plaintext_ld_enable = ld_en && (ld_sel == 1'b0);
     assign key_ld_enable = ld_en && (ld_sel == 1'b1);
@@ -113,9 +113,9 @@ module tt_um_hill_cipher_top_beacononahill #(
 
     
     // ------------------ mux to decide on key / key^-1 --------------
-    wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] matmul_A_rd_addr;
+    wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] matmul_A_rd_addr;
 
-    wire [$clog2(2 * N * KEY_AND_INNER_DIM)-1:0] key_selector_rd_addr;   // add this declaration
+    wire [$clog2(N * KEY_AND_INNER_DIM)-1:0] key_selector_rd_addr;   // add this declaration
     assign key_rd_addr = controller_mode ? inverse_key_rd_addr : key_selector_rd_addr;
 
     wire [DW-1:0] matmul_A_rd_data;
@@ -244,7 +244,7 @@ module tt_um_hill_cipher_top_beacononahill #(
         .out_w_addr(inverse_w_addr),
         .out_w_data(inverse_w_data),
 
-        .invalid_key()
+        .invalid_key(invalid_key)
     );
 
     // matrix multiplication
@@ -258,7 +258,7 @@ module tt_um_hill_cipher_top_beacononahill #(
     ) matmul_inst (
         .clk   (clk),
         .rst_n (rst_n),
-        .mode(controller_mode), //i think matrix selection should happen before this?
+        .mode(controller_mode), 
 
         .start (matmulBegin),
         .done  (mult_done),
