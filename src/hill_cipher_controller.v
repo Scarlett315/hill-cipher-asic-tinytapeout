@@ -30,6 +30,11 @@ module hill_cipher_controller (
     reg [2:0] currentState;
     reg [2:0] nextState;
 
+    // initialize done as 0
+    initial begin
+        done = 1'b0;
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             currentState <= IDLE;
