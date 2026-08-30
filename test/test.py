@@ -60,7 +60,7 @@ async def run_case(dut, name, mode_bit, key, txt, expected, timeout_cycles=200):
     # wait for done (uo_out[6])
     for _ in range(timeout_cycles):
         await ClockCycles(dut.clk, 1)
-        if (int(dut.uo_out.value) >> 6) & 0x1:
+        if dut.uo_out.value[6] == 1:
             break
     else:
         assert False, f"{name}: design never asserted done within {timeout_cycles} cycles"
