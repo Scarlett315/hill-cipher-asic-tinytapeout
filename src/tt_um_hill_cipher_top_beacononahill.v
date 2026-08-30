@@ -44,7 +44,6 @@ module tt_um_hill_cipher_top_beacononahill #(
     assign uo_out[6] = done;
 
     assign uo_out[7] = 0;
-    assign uio_in[7] = 0;
 
     /*
     The top module takes the key and plaintext (or ciphertext). The 
