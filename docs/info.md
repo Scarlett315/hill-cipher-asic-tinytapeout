@@ -8,7 +8,7 @@ You can also include images in this folder and reference them in the markdown. E
 -->
 ![slideshow](../user_files/hill_cipher_pdf.pdf)
 
-*This is a checked AI-generated documentation. A (human-made) slideshow is above.*
+*This is a checked AI-generated documentation. A link to a (human-made) slideshow is above.*
 
 ## How it works
 
@@ -143,3 +143,6 @@ You can drive the pins from the RP2040/RP2350 on the demo board, for example wit
 ## External hardware
 
 None required. The Tiny Tapeout demo board is enough: its RP2040/RP2350 can generate all inputs and read the outputs. You can optionally use the on-board DIP switches for `ui_in` and jumper wires or a PMOD-header breakout to drive the `uio_in` control/address pins by hand.
+
+## GDS Viewer!!
+![gds_image](../user_files/tinytapeout_gds_picture.png)
