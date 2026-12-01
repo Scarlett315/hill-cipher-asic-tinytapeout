@@ -6,6 +6,8 @@ sections.
 You can also include images in this folder and reference them in the markdown. Each image must be less than
 512 kb in size, and the combined size of all images must be less than 1 MB.
 -->
+![slideshow](user_files/hill_cipher_pdf.pdf)
+*This is a checked AI-generated documentation. A slideshow is shown above.*
 
 ## How it works
 
